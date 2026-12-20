@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Merry Christmas, my love</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ===== BASE ===== */
+        * {
+            box-sizing: border-box;
+            margin: 0
+        }
+
+        html, body {
+            height: 100%;
+            overflow: hidden;
+            background: #2a0a10;
+            font-family: 'Caveat',cursive;
+            color: #fff4e8
+        }
+
+        .scene {
+            position: fixed;
+            inset: 0;
+            transition: opacity 1.6s ease;
+            z-index: 0
+        }
+
+        #scene1 {
+            background: radial-gradient(ellipse at 50% 40%,#9b1c31 0%,#6a0f20 45%,#3a0810 100%)
+        }
+
+        #scene2 {
+            background: #141a3a url(assets/scene.jpg) center/cover no-repeat;
+            opacity: 0
+        }
+
+            #scene2::after {
+                content: "";
+                position: absolute;
+                inset: 0;
+                background: radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.35))
+            }
+
+        #snow {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1
+        }
+
+        .page {
+            position: fixed;
+            inset: 0;
+            z-index: 2;
+            pointer-events: none;
+            transition: opacity 1.2s ease
+        }
+
+            .page > * {
+                pointer-events: auto
+            }
+
+            .page.hidden {
+                opacity: 0
+            }
+
+                .page.hidden > * {
+                    pointer-events: none
+                }
+
+        /* ===== PAGE 1 ===== */
+        #p1 {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 0 1rem
+        }
+
+            #p1 h1 {
+                font-family: 'Dancing Script',cursive;
+                font-weight: 700;
+                font-size: clamp(2.4rem,6vw,5rem);
+                text-align: center;
+                color: #ffe8d2;
+                text-shadow: 0 0 34px rgba(255,170,120,.5)
+            }
+
+        #ready {
+            margin-top: 2.2rem;
+            font: 700 2rem 'Caveat',cursive;
+            padding: .35em 1.7em;
+            border: 0;
+            border-radius: 999px;
+            background: #ffe3cf;
+            color: #8c1428;
+            cursor: pointer;
+            box-shadow: 0 0 34px rgba(255,190,140,.45);
+            transition: transform .25s
+        }
+
+            #ready:hover {
+                transform: scale(1.07)
+            }
+
+        .lights {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 70px;
+            display: flex;
+            justify-content: space-around;
+            pointer-events: none !important
+        }
+
+            .lights span {
+                width: 11px;
+                height: 15px;
+                border-radius: 50% 50% 55% 55%;
+                animation: twinkle 2.6s ease-in-out infinite
+            }
+
+        @keyframes twinkle {
+            0%,100% {
+                opacity: 1
+            }
+
+            50% {
+                opacity: .35
+            }
+        }
+
+        /* ===== PAGE 2 ===== */
+        .msg {
+            position: absolute;
+            top: 6%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            text-align: center;
+            font-family: 'Dancing Script',cursive;
+            font-weight: 700;
+            font-size: clamp(1.8rem,4.2vw,3.8rem);
+            color: #fff4e8;
+            text-shadow: 0 0 26px rgba(255,200,150,.55),0 2px 10px rgba(0,0,0,.5)
+        }
+
+        .polaroid {
+            position: absolute;
+            width: clamp(130px,15vw,220px);
+            background: #fffaf3;
+            padding: 10px 10px 38px;
+            box-shadow: 0 14px 34px rgba(0,0,0,.5)
+        }
+
+            .polaroid::before {
+                content: "";
+                position: absolute;
+                top: -12px;
+                left: 50%;
+                width: 70px;
+                height: 22px;
+                transform: translateX(-50%) rotate(-3deg);
+                background: rgba(255,220,180,.55)
+            }
+
+            .polaroid img, .polaroid video {
+                display: block;
+                width: 100%;
+                aspect-ratio: 1;
+                object-fit: cover
+            }
+
+            .polaroid figcaption {
+                position: absolute;
+                bottom: 8px;
+                left: 0;
+                right: 0;
+                text-align: center;
+                font-size: 1.35rem;
+                color: #6a1a2a
+            }
+
+            .polaroid .cap {
+                position: absolute;
+                left: 0;
+                top: -15px;
+                width: 100%;
+                height: 16px
+            }
+            /* snow on top of the photo */
+            .polaroid.l {
+                left: 14%;
+                top: 36%;
+                transform: rotate(-6deg)
+            }
+
+            .polaroid.r {
+                right: 14%;
+                top: 40%;
+                transform: rotate(5deg)
+            }
+
+        /* ===== CONTROLS + MENU ===== */
+        .ctl {
+            position: fixed;
+            z-index: 6;
+            border: 0;
+            border-radius: 999px;
+            background: rgba(255,235,220,.16);
+            color: #fff4e8;
+            font: 700 1.2rem 'Caveat',cursive;
+            padding: .3em .9em;
+            cursor: pointer;
+            backdrop-filter: blur(6px);
+            display: none
+        }
+
+        #music {
+            top: 16px;
+            right: 16px
+        }
+
+        #reset {
+            bottom: 16px;
+            right: 16px
+        }
+
+        #menu {
+            position: fixed;
+            z-index: 10;
+            display: none;
+            min-width: 230px;
+            padding: 12px;
+            border-radius: 16px;
+            background: rgba(70,12,24,.92);
+            border: 1px solid rgba(255,220,200,.25);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 14px 40px rgba(0,0,0,.5)
+        }
+
+            #menu p {
+                font-size: 1.3rem;
+                margin: 0 4px 8px;
+                color: #ffd6c2
+            }
+
+            #menu div {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 6px
+            }
+
+            #menu button {
+                font: 500 1.15rem 'Caveat',cursive;
+                color: #fff4e8;
+                background: rgba(255,255,255,.08);
+                border: 1px solid transparent;
+                border-radius: 10px;
+                padding: 6px 8px;
+                cursor: pointer;
+                text-align: left
+            }
+
+                #menu button:hover {
+                    background: rgba(255,255,255,.16)
+                }
+
+                #menu button.on {
+                    border-color: #ff9db9;
+                    background: rgba(255,130,170,.25)
+                }
+
+                #menu button span {
+                    margin-right: 6px
+                }
+
+        @media (prefers-reduced-motion:reduce) {
+            .lights span {
+                animation: none
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="scene" id="scene1"></div>
+    <div class="scene" id="scene2"></div>
+    <canvas id="snow"></canvas>
+
+    <section class="page" id="p1">
+        <div class="lights" id="lights"></div>
+        <h1>Are you ready for Christmas 🎄</h1>
+        <button id="ready">Ready 🎄</button>
+    </section>
+
+    <section class="page hidden" id="p2">
+        <div class="msg">Merry Christmas na ka my love 🎄🩷</div>
+        <figure class="polaroid l"><canvas class="cap" width="240" height="16"></canvas><video src="assets/photo-left.mp4" autoplay muted loop playsinline></video><figcaption>us 🩷</figcaption></figure>
+        <figure class="polaroid r"><canvas class="cap" width="240" height="16"></canvas><img src="assets/photo-right.jpg" alt=""><figcaption>my favorite person</figcaption></figure>
+    </section>
+
+    <button class="ctl" id="music" aria-label="Music on or off">🔊</button>
+    <button class="ctl" id="reset">clear snowmen</button>
+    <div id="menu"></div>
+
+    <script>
+        /* ===== SETTINGS (edit these) ===== */
+        const SNOW_PILE_SPEED = 1.0;     /* how fast snow collects at the bottom (bigger = faster, smaller = slower) */
+        const POLAROID_SNOW_SPEED = 1;   /* how fast snow collects on the photos */
+        const SNOW_FALL_SPEED = .6;      /* how fast the snowflakes fall (bigger = faster, smaller = slower) */
+        const SNOW_PILE_MAX = 45;        /* how high the snow can pile up at the bottom, in pixels */
+        const MUSIC_FILE = 'assets/greatest-miracle.mp3';           /* your own song, e.g. 'assets/music.mp3'. Leave '' for the built-in Silent Night */
+
+        /* ===== SNOW + SNOWMEN ===== */
+        const $ = s => document.querySelector(s);
+        const cv = $('#snow'), ctx = cv.getContext('2d');
+        const STEP = 4, MAXH = SNOW_PILE_MAX, FLAKES = 220;
+        const MAXBALL = 52;                            /* biggest a rolled snowball can get */
+        const PROPS = {
+            hat: { e: '🎩', n: 'Top hat' }, scarf: { e: '🧣', n: 'Scarf' }, nose: { e: '🥕', n: 'Carrot nose' },
+            eyes: { e: '⚫', n: 'Coal eyes' }, smile: { e: '🙂', n: 'Smile' }, buttons: { e: '🔘', n: 'Buttons' },
+            arms: { e: '🌿', n: 'Twig arms' }, heart: { e: '🩷', n: 'Heart' }
+        };
+        const BY = [['arms', 'buttons', 'heart'], ['arms', 'buttons', 'heart', 'hat', 'eyes', 'nose', 'smile', 'scarf'], ['hat', 'eyes', 'nose', 'smile', 'scarf']];
+        const NAMES = ['Bottom snowball', 'Middle snowball', 'Head'];
+        let W, H, dpr, h, flakes = [], page = 1, snowmen = [], drag = null, frame = 0;
+
+        function newFlake(top) { const r = 1 + Math.random() * 2.6; return { x: Math.random() * W, y: top ? -10 : Math.random() * H, r, vy: (.5 + Math.random() * .9 + r * .18) * SNOW_FALL_SPEED, ph: Math.random() * 6.28, sw: .3 + Math.random() * .6 } }
+        function resize() {
+            dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
+            cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            const n = Math.ceil(W / STEP) + 2, old = h; h = new Float32Array(n);
+            for (let i = 0; i < n; i++)h[i] = old ? old[Math.min(i, old.length - 1)] : 14 + Math.sin(i * .07) * 2;
+            if (!flakes.length) for (let i = 0; i < FLAKES; i++)flakes.push(newFlake(false));
+            snowmen.forEach(s => s.x = Math.min(s.x, W - baseR(s))); layoutAll();
+        }
+        const ground = () => H - 6;
+        const baseR = s => s.balls[0].r;
+        function layout(s) { if (s.lift) return; let p = null; s.balls.forEach((b, i) => { b.x = s.x; b.y = i ? p.y - .8 * (p.r + b.r) : ground() - b.r; p = b }) }
+        const layoutAll = () => snowmen.forEach(layout);
+
+        function land(c, r) {
+            const w = [.06, .12, .22, .3, .22, .12, .06], add = r * 1.6 * SNOW_PILE_SPEED;
+            for (let k = -3; k <= 3; k++) { const i = c + k; if (i >= 0 && i < h.length) h[i] = Math.min(MAXH, h[i] + add * w[k + 3]) }
+        }
+        function carve(x, r) { for (let c = ((x - r) / STEP) | 0; c <= ((x + r) / STEP) | 0; c++)if (h[c] > 8) h[c] -= .5 }
+        function step() {
+            for (const f of flakes) {
+                f.ph += .02; f.x += Math.sin(f.ph) * f.sw + .15; f.y += f.vy;
+                if (f.x > W + 5) f.x = -5;
+                const c = (f.x / STEP) | 0;
+                if (f.y > H - h[c]) { land(c, f.r); Object.assign(f, newFlake(true)) }
+            }
+            if (frame % 8 === 0) { let p = h[0]; for (let i = 1; i < h.length - 1; i++) { const t = h[i]; h[i] = (p + 2 * t + h[i + 1]) / 4; p = t } }
+        }
+
+        /* ----- drawing ----- */
+        function drawBall(b) {
+            const g = ctx.createRadialGradient(b.x - b.r * .3, b.y - b.r * .35, b.r * .1, b.x, b.y, b.r);
+            g.addColorStop(0, '#ffffff'); g.addColorStop(.7, '#e6eefa'); g.addColorStop(1, '#c4d3e8');
+            ctx.fillStyle = g; ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, 7); ctx.fill();
+            ctx.strokeStyle = 'rgba(150,170,205,.5)'; ctx.lineWidth = 1; ctx.stroke();
+            if (b.rot !== undefined) { ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(b.rot); ctx.strokeStyle = 'rgba(150,170,205,.45)'; ctx.beginPath(); ctx.arc(0, 0, b.r * .6, .3, 2.2); ctx.stroke(); ctx.restore() }
+        }
+        function heart(x, y, s) { ctx.beginPath(); ctx.moveTo(x, y + s * .9); ctx.bezierCurveTo(x - s * 1.6, y - s * .1, x - s * .8, y - s * 1.2, x, y - s * .4); ctx.bezierCurveTo(x + s * .8, y - s * 1.2, x + s * 1.6, y - s * .1, x, y + s * .9); ctx.fill() }
+        function dot(x, y, r, c) { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill() }
+        const DRAW = {
+            buttons(b) { for (const k of [-.4, 0, .4]) dot(b.x, b.y + b.r * k, Math.max(2, b.r * .07), '#2b2b2b') },
+            heart(b) { ctx.fillStyle = '#ff7aa8'; heart(b.x, b.y + b.r * .1, b.r * .22) },
+            arms(b) {
+                ctx.strokeStyle = '#6b4423'; ctx.lineWidth = Math.max(2, b.r * .08); ctx.lineCap = 'round';
+                for (const s of [-1, 1]) {
+                    const x0 = b.x + s * b.r * .9, y0 = b.y - b.r * .1, x1 = b.x + s * b.r * 1.9, y1 = b.y - b.r * .75;
+                    ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.moveTo(b.x + s * b.r * 1.45, b.y - b.r * .42); ctx.lineTo(b.x + s * b.r * 1.6, b.y - b.r * .05); ctx.stroke()
+                }
+            },
+            eyes(b) { for (const s of [-1, 1]) dot(b.x + s * b.r * .28, b.y - b.r * .25, Math.max(2, b.r * .09), '#1c1c1c') },
+            nose(b) { ctx.fillStyle = '#f08a24'; ctx.beginPath(); ctx.moveTo(b.x, b.y - b.r * .05); ctx.lineTo(b.x + b.r * .85, b.y + b.r * .12); ctx.lineTo(b.x, b.y + b.r * .2); ctx.fill() },
+            smile(b) { for (let k = 0; k < 5; k++) { const a = .25 * Math.PI + k * .125 * Math.PI; dot(b.x + Math.cos(a) * b.r * .5, b.y + b.r * .1 + Math.sin(a) * b.r * .36, Math.max(1.5, b.r * .05), '#1c1c1c') } },
+            scarf(b) {
+                ctx.fillStyle = '#c42a4a'; ctx.beginPath(); ctx.roundRect(b.x - b.r * .78, b.y + b.r * .58, b.r * 1.56, b.r * .3, b.r * .12); ctx.fill();
+                ctx.fillStyle = '#a31f3b'; ctx.beginPath(); ctx.roundRect(b.x + b.r * .35, b.y + b.r * .72, b.r * .28, b.r * .65, b.r * .06); ctx.fill()
+            },
+            hat(b) {
+                const top = b.y - b.r * .82; ctx.fillStyle = '#1c1c1c'; ctx.fillRect(b.x - b.r * .55, top - b.r * .85, b.r * 1.1, b.r * .85);
+                ctx.fillStyle = '#a8203a'; ctx.fillRect(b.x - b.r * .55, top - b.r * .2, b.r * 1.1, b.r * .18);
+                ctx.fillStyle = '#1c1c1c'; ctx.beginPath(); ctx.ellipse(b.x, top, b.r * .95, b.r * .2, 0, 0, 7); ctx.fill()
+            }
+        };
+        function draw() {
+            ctx.clearRect(0, 0, W, H);
+            ctx.fillStyle = '#f3f7ff'; ctx.beginPath(); ctx.moveTo(0, H);
+            for (let i = 0; i < h.length; i++)ctx.lineTo(i * STEP, H - h[i]);
+            ctx.lineTo(W, H); ctx.closePath(); ctx.fill();
+            for (const s of snowmen) for (const b of s.balls) { drawBall(b); for (const p of ['arms', 'buttons', 'heart', 'eyes', 'nose', 'smile', 'scarf', 'hat']) if (b.props.has(p)) DRAW[p](b) }
+            ctx.fillStyle = 'rgba(255,255,255,.88)';
+            for (const f of flakes) { ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 7); ctx.fill() }
+        }
+        function loop() { frame++; step(); draw(); if (frame % 6 === 0 && page === 2) caps.forEach(drawCap); requestAnimationFrame(loop) }
+
+        /* ----- finding snowballs / snowmen ----- */
+        function hitBall(x, y) {
+            for (let k = snowmen.length - 1; k >= 0; k--) {
+                const s = snowmen[k];
+                for (let i = s.balls.length - 1; i >= 0; i--) { const b = s.balls[i]; if (Math.hypot(x - b.x, y - b.y) <= b.r + 3) return { s, b, i } }
+            }
+            return null;
+        }
+
+        /* ----- snowmen push each other ----- */
+        const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+        function resolve(d) {
+            for (let pass = 0; pass < 8; pass++) {
+                for (let i = 0; i < snowmen.length; i++)for (let j = i + 1; j < snowmen.length; j++) {
+                    const a = snowmen[i], b = snowmen[j]; if (a.lift || b.lift) continue;
+                    const min = baseR(a) + baseR(b), dx = b.x - a.x, ov = min - Math.abs(dx);
+                    if (ov <= 0) continue;
+                    const dir = dx >= 0 ? 1 : -1;
+                    if (a === d) b.x += dir * ov; else if (b === d) a.x -= dir * ov; else { a.x -= dir * ov / 2; b.x += dir * ov / 2 }
+                }
+                for (const s of snowmen) if (s !== d && !s.lift) s.x = clamp(s.x, baseR(s), W - baseR(s));
+            }
+            if (d && !d.lift) for (const o of snowmen) { if (o === d || o.lift) continue; const min = baseR(d) + baseR(o); if (Math.abs(d.x - o.x) < min) d.x = o.x + (d.x < o.x ? -min : min) }
+            layoutAll();
+        }
+
+        /* ----- mouse: roll a new snowball / carry a snowball / slide a snowman ----- */
+        window.addEventListener('pointerdown', e => {
+            if (!e.target.closest('#menu')) closeMenu();
+            if (page !== 2 || e.button !== 0 || e.ctrlKey || e.target.closest('button,.polaroid')) return;
+            const hit = hitBall(e.clientX, e.clientY);
+            if (hit) {
+                let s = hit.s;
+                if (hit.i < s.balls.length - 1) { drag = { s, mode: 'slide', off: e.clientX - s.x } }          /* slide the whole snowman */
+                else {                                                                        /* pick up the top ball */
+                    if (s.balls.length > 1) { s.balls.pop(); layout(s); s = { x: hit.b.x, balls: [hit.b] }; snowmen.push(s) }
+                    drag = { s, mode: 'carry', ox: e.clientX - hit.b.x, oy: e.clientY - hit.b.y };
+                }
+                document.body.style.cursor = 'grabbing'; return;
+            }
+            if (e.clientY < H - 170) return;                                                     /* start rolling a new snowball */
+            const s = { x: e.clientX, balls: [{ x: e.clientX, y: 0, r: 8, rot: 0, props: new Set() }] }; snowmen.push(s); layout(s);
+            drag = { s, mode: 'roll', last: e.clientX, dist: 0 };
+        });
+        window.addEventListener('pointermove', e => {
+            if (drag) {
+                const s = drag.s, b = s.balls[0];
+                if (drag.mode === 'slide') { s.x = clamp(e.clientX - drag.off, baseR(s), W - baseR(s)); resolve(s) }
+                else if (drag.mode === 'roll') {
+                    const dx = e.clientX - drag.last; drag.last = e.clientX; drag.dist += Math.abs(dx);
+                    b.r = Math.min(MAXBALL, 8 + drag.dist * .12); b.rot += dx / b.r;
+                    s.x = clamp(e.clientX, b.r, W - b.r); carve(s.x, b.r); resolve(s);                  /* a rolling snowball pushes other snowmen */
+                } else {
+                    b.x = e.clientX - drag.ox; b.y = e.clientY - drag.oy;
+                    s.lift = b.y + b.r < ground() - 14;                                                /* lifted off the ground? */
+                    if (!s.lift) { s.x = clamp(b.x, b.r, W - b.r); resolve(s) } else s.x = b.x;
+                }
+                return;
+            }
+            if (page === 2) document.body.style.cursor = hitBall(e.clientX, e.clientY) ? 'grab' : '';
+        });
+        function endPointer() {
+            if (!drag) return;
+            const s = drag.s, mode = drag.mode, b = s.balls[0]; drag = null; document.body.style.cursor = '';
+            if (mode === 'roll') { delete b.rot; if (b.r < 14) snowmen.splice(snowmen.indexOf(s), 1); return }
+            if (mode === 'carry' && s.lift) {                                                    /* let go in the air: stack it or drop it */
+                s.lift = false;
+                const t = snowmen.find(o => o !== s && o.balls.length < 3 && Math.abs(b.x - o.x) < o.balls[o.balls.length - 1].r + b.r * .6 && b.y < o.balls[o.balls.length - 1].y + 10);
+                if (t) { const top = t.balls[t.balls.length - 1]; b.r = Math.min(b.r, top.r * .8); snowmen.splice(snowmen.indexOf(s), 1); t.balls.push(b); layout(t); return }
+                s.x = clamp(b.x, b.r, W - b.r); resolve(s);
+            }
+        }
+        window.addEventListener('pointerup', endPointer);
+        window.addEventListener('pointercancel', endPointer);
+
+        /* ----- right-click a snowball: prop window ----- */
+        const menu = $('#menu');
+        let menuBall = null, menuLevel = 0;
+        function closeMenu() { menu.style.display = 'none' }
+        function renderMenu() {
+            const L = Math.min(menuLevel, 2);
+            menu.innerHTML = '<p>' + NAMES[L] + '</p><div>' + BY[L].map(k => `<button data-k="${k}" class="${menuBall.props.has(k) ? 'on' : ''}"><span>${PROPS[k].e}</span>${PROPS[k].n}</button>`).join('') + '</div>';
+        }
+        function openMenu(hit, x, y) {
+            menuBall = hit.b; menuLevel = hit.i; renderMenu(); menu.style.display = 'block';
+            menu.style.left = Math.min(x, W - menu.offsetWidth - 10) + 'px';
+            menu.style.top = Math.max(10, Math.min(y, H - menu.offsetHeight - 10)) + 'px';
+        }
+        menu.addEventListener('click', e => {
+            const k = e.target.closest('button')?.dataset.k; if (!k) return;
+            menuBall.props.has(k) ? menuBall.props.delete(k) : menuBall.props.add(k); renderMenu();
+        });
+        window.addEventListener('contextmenu', e => {
+            if (page !== 2) return;
+            const hit = hitBall(e.clientX, e.clientY);
+            if (hit) { e.preventDefault(); endPointer(); openMenu(hit, e.clientX, e.clientY) }
+        });
+        window.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu() });
+        $('#reset').onclick = () => { snowmen = []; drag = null; closeMenu() };
+
+        /* ===== SNOW ON THE POLAROIDS (move the mouse over a photo to brush it off) ===== */
+        const CAPMAX = 10;
+        const caps = [...document.querySelectorAll('.polaroid')].map(fig => { const c = fig.querySelector('.cap'); return { fig, c, x: c.getContext('2d'), h: new Float32Array(120) } });
+        setInterval(() => {
+            if (page !== 2) return;
+            for (const p of caps) {
+                const i = Math.floor(Math.random() * p.h.length);
+                for (let k = -2; k <= 2; k++) { const j = i + k; if (j >= 0 && j < p.h.length) p.h[j] = Math.min(CAPMAX, p.h[j] + (k ? .25 : .5) * POLAROID_SNOW_SPEED) }
+            }
+        }, 250);
+        function drawCap(p) {
+            const w = p.c.width, hh = p.c.height, n = p.h.length;
+            p.x.clearRect(0, 0, w, hh); p.x.fillStyle = '#f3f7ff'; p.x.beginPath(); p.x.moveTo(0, hh);
+            for (let i = 0; i < n; i++)p.x.lineTo(i * w / (n - 1), hh - p.h[i] * 1.2);
+            p.x.lineTo(w, hh); p.x.fill();
+        }
+        caps.forEach(p => p.fig.addEventListener('pointermove', e => {
+            const r = p.fig.getBoundingClientRect(), m = new DOMMatrix(getComputedStyle(p.fig).transform), a = Math.atan2(m.b, m.a);
+            const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+            const lx = dx * Math.cos(a) + dy * Math.sin(a) + p.fig.offsetWidth / 2;      /* mouse position along the photo's top edge */
+            const col = lx / p.fig.offsetWidth * (p.h.length - 1);
+            for (let k = -10; k <= 10; k++) { const j = Math.round(col) + k; if (j >= 0 && j < p.h.length) p.h[j] = Math.max(0, p.h[j] - 2 * (1 - Math.abs(k) / 11)) }
+        }));
+
+        /* ===== MUSIC ===== */
+        /* Built-in: "Silent Night" (public domain) as a soft music box, made in the browser.
+           Your own song: set MUSIC_FILE in the SETTINGS at the top of this script. */
+        const song = new Audio(); song.loop = true; song.volume = .6;
+        let AC, bus, master, muted = false, tuneOn = false;
+        const F = { C3: 130.81, G2: 98, F2: 87.31, D4: 293.66, C4: 261.63, E4: 329.63, F4: 349.23, G4: 392, A4: 440, B4: 493.88, C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46 };
+        const EIGHTH = .4;
+        /* [note, length in eighth notes] */
+        const TUNE = [['G4', 3], ['A4', 1], ['G4', 2], ['E4', 6], ['G4', 3], ['A4', 1], ['G4', 2], ['E4', 6], ['D5', 4], ['D5', 2], ['B4', 6], ['C5', 4], ['C5', 2], ['G4', 6],
+        ['A4', 4], ['A4', 2], ['C5', 3], ['B4', 1], ['A4', 2], ['G4', 3], ['A4', 1], ['G4', 2], ['E4', 6], ['A4', 4], ['A4', 2], ['C5', 3], ['B4', 1], ['A4', 2], ['G4', 3], ['A4', 1], ['G4', 2], ['E4', 6],
+        ['D5', 4], ['D5', 2], ['F5', 3], ['D5', 1], ['B4', 2], ['C5', 6], ['E5', 6], ['C5', 2], ['G4', 2], ['E4', 2], ['G4', 3], ['F4', 1], ['D4', 2], ['C4', 6]];
+        const BASS = ['C3', 'C3', 'G2', 'C3', 'F2', 'C3', 'F2', 'C3', 'G2', 'C3', 'C3', 'C3'];   /* one root per bar */
+        function impulse(sec) { const n = AC.sampleRate * sec, b = AC.createBuffer(2, n, AC.sampleRate); for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); for (let i = 0; i < n; i++)d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 2.4) } return b }
+        function bell(freq, t, dur) {
+            const g = AC.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.2, t + .01); g.gain.exponentialRampToValueAtTime(.0008, t + Math.max(dur * 1.6, 1.8));
+            [[1, 'triangle', 1], [2, 'sine', .3], [4, 'sine', .08]].forEach(([m, type, v]) => { const o = AC.createOscillator(), og = AC.createGain(); o.type = type; o.frequency.value = freq * m; og.gain.value = v; o.connect(og).connect(g); o.start(t); o.stop(t + 2.4) });
+            g.connect(bus);
+        }
+        function pad(freq, t, dur) {
+            const g = AC.createGain(), lp = AC.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 600;
+            g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.07, t + .7); g.gain.linearRampToValueAtTime(0, t + dur + .6);
+            [freq, freq * 1.005, freq * 1.5].forEach(f => { const o = AC.createOscillator(); o.type = 'sine'; o.frequency.value = f; o.connect(lp); o.start(t); o.stop(t + dur + .7) });
+            lp.connect(g).connect(bus);
+        }
+        function playLoop(start) {
+            if (!tuneOn) return;
+            let t = start;
+            for (const [n, len] of TUNE) { bell(F[n], t, len * EIGHTH); t += len * EIGHTH }
+            BASS.forEach((r, i) => pad(F[r], start + i * 6 * EIGHTH, 6 * EIGHTH));
+            const total = 72 * EIGHTH, next = start + total + 2.5;
+            setTimeout(() => playLoop(next), Math.max(0, (next - AC.currentTime - 1) * 1000));
+        }
+        function startTune() {
+            AC = new (window.AudioContext || window.webkitAudioContext)();
+            master = AC.createGain(); master.gain.value = muted ? 0 : .5; bus = AC.createGain();
+            const conv = AC.createConvolver(), wet = AC.createGain(); conv.buffer = impulse(2.6); wet.gain.value = .5;
+            bus.connect(master); bus.connect(conv); conv.connect(wet).connect(master); master.connect(AC.destination);
+            tuneOn = true; playLoop(AC.currentTime + .3);
+        }
+        function useFile(url) { tuneOn = false; if (bus) bus.gain.value = 0; song.src = url; song.muted = muted; song.play().catch(() => { }) }
+        function startMusic() { MUSIC_FILE ? useFile(MUSIC_FILE) : startTune() }
+        $('#music').onclick = () => { muted = !muted; song.muted = muted; if (master) master.gain.value = muted ? 0 : .5; $('#music').textContent = muted ? '🔇' : '🔊' };
+
+        /* ===== PAGE FLOW ===== */
+        const lights = $('#lights'), COLORS = ['#ffd27a', '#ff8a8a', '#ffe9b8', '#ffb36b'];
+        for (let i = 0; i < 26; i++) { const s = document.createElement('span'); s.style.background = COLORS[i % 4]; s.style.boxShadow = '0 0 14px 4px ' + COLORS[i % 4]; s.style.marginTop = (Math.sin(i * .55) * 10 + 6) + 'px'; s.style.animationDelay = (i % 7) * .35 + 's'; lights.appendChild(s) }
+        $('#ready').onclick = () => {
+            startMusic(); page = 2;
+            $('#p1').classList.add('hidden'); $('#scene1').style.opacity = 0; $('#scene2').style.opacity = 1;
+            setTimeout(() => { $('#p2').classList.remove('hidden');['#music', '#reset'].forEach(s => $(s).style.display = 'block') }, 900);
+        };
+        addEventListener('resize', resize);
+        resize(); loop();
+    </script>
+</body>
+</html>
